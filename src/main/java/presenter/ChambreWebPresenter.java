@@ -1,6 +1,6 @@
 package presenter;
 
-import entity.model.Chambre;
+import entity.Chambre;
 import presenter.model.ChambreViewModel;
 
 import java.util.ArrayList;

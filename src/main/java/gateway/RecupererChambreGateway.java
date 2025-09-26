@@ -1,7 +1,7 @@
 package gateway;
 
 import use_cases.IRecupererChambre;
-import entity.model.Chambre;
+import entity.Chambre;
 
 import java.util.List;
 

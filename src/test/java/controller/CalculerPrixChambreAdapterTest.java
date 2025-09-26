@@ -1,7 +1,7 @@
 package controller;
 
-import entity.application.RoomApplication;
-import entity.model.Chambre;
+import use_cases.CalculerPrixChambreUseCase;
+import entity.Chambre;
 import org.junit.jupiter.api.Test;
 import presenter.ChambreMobilePresenter;
 import presenter.ChambreWebPresenter;
@@ -18,7 +18,7 @@ public class CalculerPrixChambreAdapterTest {
     @Test
     void le_prix_des_chambres_rdc_est_de_100euros_si_prix_chambre_rdc_est_fixe_a_100euros() {
         //Given
-        ICalculerPrixChambre application = new RoomApplication(new StubRecupererChambre());
+        ICalculerPrixChambre application = new CalculerPrixChambreUseCase(new StubRecupererChambre());
 
         // When
         List<Chambre> chambres = application.calculerPrixChambre(100.0);
@@ -33,7 +33,7 @@ public class CalculerPrixChambreAdapterTest {
     @Test
     void le_prix_des_chambres_1er_etage_est_de_107euros_si_prix_chambre_rdc_est_fixe_a_100euros() {
         //Given
-        ICalculerPrixChambre application = new RoomApplication(new StubRecupererChambre());
+        ICalculerPrixChambre application = new CalculerPrixChambreUseCase(new StubRecupererChambre());
 
         // When
         List<ChambreViewModel> actualChambres = new ChambreWebPresenter().presente(application.calculerPrixChambre(100.0));
@@ -45,7 +45,7 @@ public class CalculerPrixChambreAdapterTest {
     @Test
     void le_prix_des_chambres_2eme_etage_est_de_122euros_si_prix_chambre_rdc_est_fixe_a_100euros() {
         //Given
-        ICalculerPrixChambre application = new RoomApplication(new StubRecupererChambre());
+        ICalculerPrixChambre application = new CalculerPrixChambreUseCase(new StubRecupererChambre());
 
         // When
         List<ChambreViewModel> actualChambres = new ChambreWebPresenter().presente(application.calculerPrixChambre(100.0));
@@ -57,7 +57,7 @@ public class CalculerPrixChambreAdapterTest {
     @Test
     void le_prix_des_chambres_3eme_etage_est_de_133euros_si_prix_chambre_rdc_est_fixe_a_100euros() {
         //Given
-        ICalculerPrixChambre application = new RoomApplication(new StubRecupererChambre());
+        ICalculerPrixChambre application = new CalculerPrixChambreUseCase(new StubRecupererChambre());
 
         // When
         List<ChambreViewModel> actualChambres = new ChambreWebPresenter().presente(application.calculerPrixChambre(100.0));
@@ -69,7 +69,7 @@ public class CalculerPrixChambreAdapterTest {
     @Test
     void le_prix_des_chambres_d_un_hotel_de_3_etages_est_fonction_du_prix_fixe_pour_chambre_du_rdc() {
         //Given
-        ICalculerPrixChambre application = new RoomApplication(new StubRecupererChambre());
+        ICalculerPrixChambre application = new CalculerPrixChambreUseCase(new StubRecupererChambre());
 
         // When
         List<ChambreViewModel> actualChambres = new ChambreWebPresenter().presente(application.calculerPrixChambre(50));
@@ -84,7 +84,7 @@ public class CalculerPrixChambreAdapterTest {
     @Test
     void le_prix_des_chambres_3eme_etage_est_de_200euros_si_prix_chambre_rdc_est_fixe_a_199euros() {
         //Given
-        ICalculerPrixChambre application = new RoomApplication(new StubRecupererChambre());
+        ICalculerPrixChambre application = new CalculerPrixChambreUseCase(new StubRecupererChambre());
 
         // When
         List<ChambreViewModel> actualChambres = new ChambreWebPresenter().presente(application.calculerPrixChambre(199.0));
