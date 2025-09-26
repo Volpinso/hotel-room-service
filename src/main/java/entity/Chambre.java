@@ -12,16 +12,12 @@ public class Chambre {
         this.prix = prix;
     }
 
-    public void setPrix(double prix) {
-        this.prix = prix;
-    }
-
     public void calculerPrixChambre(double rdcPrix) {
         switch (this.etage) {
-            case 0 -> this.setPrix(Math.min(rdcPrix, 200.0));
-            case 1 -> this.setPrix(Math.min(rdcPrix + rdcPrix * 0.07, 200.0));
-            case 2 -> this.setPrix(Math.min(rdcPrix + rdcPrix * 0.22, 200.0));
-            case 3 -> this.setPrix(Math.min(rdcPrix + rdcPrix * 0.33, 200.0));
+            case 0 -> this.prix = Math.min(rdcPrix, 200.0);
+            case 1 -> this.prix = Math.min(rdcPrix + rdcPrix * 0.07, 200.0);
+            case 2 -> this.prix = Math.min(rdcPrix + rdcPrix * 0.22, 200.0);
+            case 3 -> this.prix = Math.min(rdcPrix + rdcPrix * 0.33, 200.0);
         }
     }
 }

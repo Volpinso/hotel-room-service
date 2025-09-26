@@ -14,9 +14,7 @@ public class CalculerPrixChambreUseCase implements ICalculerPrixChambre {
 
     public List<Chambre> calculerPrixChambre(double rdcPrix) {
         List<Chambre> chambres = roomServerPort.recupererChambres();
-        chambres.forEach((chambre) -> {
-            chambre.calculerPrixChambre(rdcPrix);
-        });
+        chambres.forEach((chambre) -> chambre.calculerPrixChambre(rdcPrix));
         return chambres;
     }
 }
